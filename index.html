@@ -52,7 +52,9 @@ main{padding-top:16px;padding-bottom:36px}
 .leg{font-size:14px;color:var(--sub);margin-top:10px}
 .lh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 10px}
 .lh select{min-height:44px;border:0;background:none;font-size:16px;text-align:right}
-.cards{list-style:none;padding:0;display:grid;gap:10px}
+/* 목록은 상자 안에서만 스크롤. 끝까지 내리면 이어서 페이지가 움직인다 */
+.cards{list-style:none;padding:10px;display:grid;gap:10px;align-content:start;max-height:48vh;max-height:48svh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#E8E6DF;border-radius:16px;scrollbar-width:thin;scrollbar-color:#8d8a82 transparent}
+.cards:empty{display:none}
 .card{background:#fff;border-radius:12px;padding:18px 18px 8px}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .card h3{font-size:19px;line-height:1.35;font-weight:800;letter-spacing:-.03em}
@@ -82,6 +84,7 @@ footer img{height:16px;margin-top:28px}
  .tabs{width:240px;margin:0}.fil{width:480px}
  main.m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:start}
  #map svg{max-height:64vh}main.m #mapbox{position:sticky;top:92px}main.m .lh{margin-top:0}
+ .cards{max-height:calc(100vh - 230px);min-height:0}
  main:not(.m) .cards{grid-template-columns:1fr 1fr}
  footer .f{grid-template-columns:1.3fr 1fr}
 }
@@ -116,21 +119,21 @@ footer img{height:16px;margin-top:28px}
  <section aria-label="기관 목록">
   <div class="lh"><h2 id="lt" aria-live="polite"></h2>
    <select id="sort" aria-label="정렬"><option value="r">지역순</option><option value="n">인원 많은 순</option><option value="d">마감 임박순</option></select></div>
-  <ul class="cards" id="cards"></ul>
+  <ul class="cards" id="cards" tabindex="0" aria-label="기관 목록"></ul>
   <div class="empty" id="empty" hidden><p>조건에 맞는 기관이 없어요.</p><button class="txt" id="reset">필터 지우기</button></div>
  </section>
 </main>
 
 <footer><div class="wrap"><div class="f">
  <section><h2>보기 전에 알아두세요</h2><ul>
-  <li>인원은 ARKO가 발표한 선정 인원이에요. 실제 채용 인원은 공고와 다를 수 있어요.</li>
-  <li>예상 근무지는 기관이 운영하거나 주로 쓰는 공연장 위치예요. 실제 근무지는 채용공고에서 확인하세요.</li>
-  <li>선정기관이 사업을 포기하면 명단이 바뀔 수 있어요.</li>
-  <li>채용공고는 확인되는 대로 이 페이지에 업데이트해요.</li>
+  <li>인원은 ARKO가 발표한 선정 인원입니다. 실제 채용 인원은 공고와 다를 수 있습니다.</li>
+  <li>예상 근무지는 기관이 운영하거나 주로 쓰는 공연장 위치입니다. 실제 근무지는 채용공고에서 확인해야 합니다.</li>
+  <li>선정기관이 사업을 포기하면 명단이 바뀔 수 있습니다.</li>
+  <li>채용공고는 확인되는 대로 이 페이지에 업데이트됩니다.</li>
  </ul></section>
  <section><h2>출처와 문의</h2><ul>
   <li>명단: <a href="https://www.arko.or.kr/board/view/4013?bid=463&amp;page=1&amp;cid=1811665&amp;sf_icon_category=cw00000020" target="_blank" rel="noopener">한국문화예술위원회(ARKO) 결과발표</a></li>
-  <li>지도 경계: 통계청(KOSTAT). 섬은 생략하고 내륙만 그렸어요.</li>
+  <li>지도 경계: 통계청(KOSTAT)</li>
   <li>틀린 정보는 <a href="https://www.instagram.com/hyuckstage/" target="_blank" rel="noopener">인스타그램 DM</a>으로 알려주세요.</li>
  </ul></section>
  </div><img src="logo.png" alt="HYUCKSTAGE" width="82" height="16"></div></footer>
@@ -190,7 +193,7 @@ function render(){
  var a=O.filter(function(o){return pass(o)}),r=function(o){return ORDER.indexOf(o.sido)};
  a.sort(function(x,y){return(S.sort==='n'?y.n-x.n:S.sort==='d'?((x.status==='모집중'?dueT(x):Infinity)-(y.status==='모집중'?dueT(y):Infinity)||0):0)||r(x)-r(y)||x.sgg.localeCompare(y.sgg)||y.n-x.n});
  $('lt').innerHTML='기관 '+a.length+'곳, '+sum(a)+'명';
- $('cards').innerHTML=a.map(card).join('');$('empty').hidden=!!a.length;
+ $('cards').innerHTML=a.map(card).join('');$('cards').scrollTop=0;$('empty').hidden=!!a.length;
  var m=S.view==='map';$('mapbox').hidden=!m;$('main').classList.toggle('m',m);
  $('main').setAttribute('aria-labelledby',m?'t-map':'t-list');
  $('t-map').setAttribute('aria-selected',m);$('t-list').setAttribute('aria-selected',!m);
