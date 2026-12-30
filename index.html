@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 무대기술인턴 지도 | HYUCKSTAGE</title>
+<meta name="description" content="2027년 무대기술인턴 선정기관 45곳을 지역별로 볼 수 있어요. 채용공고는 확인되는 대로 업데이트해요.">
+<meta property="og:title" content="2027 무대기술인턴 지도">
+<meta property="og:description" content="선정기관 45곳, 인턴 49명. 어디서 뽑는지 지도로 확인하세요.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#D8FF36">
+<style>
+@font-face{font-family:Pretendard;font-weight:500;font-display:swap;src:url(fonts/Pretendard-Medium.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:800;font-display:swap;src:url(fonts/Pretendard-ExtraBold.woff2) format("woff2")}
+:root{--lime:#D8FF36;--ink:#111;--paper:#F5F4F0;--line:#D9D7D0;--sub:#5d5b55;--red:#FF3B30;--pad:20px}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{background:var(--paper);color:var(--ink);font:500 16px/1.55 Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+header{background:var(--lime);padding:20px 0 22px}
+header img{display:block;height:18px;width:auto}
+h1{font-size:clamp(33px,9.4vw,60px);line-height:1.08;letter-spacing:-.045em;font-weight:800;margin:26px 0 12px}
+.sum{font-size:17px}
+.sum b,.cnt b{font-weight:800;font-variant-numeric:tabular-nums}
+.upd{font-size:14px;margin-top:4px}
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.tabs button{border:0;background:none;min-height:44px;font-weight:800}
+.tabs [aria-selected=true]{background:var(--ink);color:#fff}
+.fil{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fil select{width:100%;min-height:44px;padding:0 26px 0 11px;font-size:16px;letter-spacing:-.03em;border:1px solid #b9b6ad;border-radius:8px;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23111' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;text-overflow:ellipsis}
+.fil select.on{border:2px solid var(--ink);background-color:var(--lime)}
+main{padding-top:16px;padding-bottom:36px}
+.maphead{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.maphead h2,.lh h2{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.txt{border:0;background:none;padding:0 2px;min-height:44px;font-weight:800;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+#map svg{display:block;width:100%;max-height:50vh;margin:4px auto 0;overflow:visible}
+#map path{stroke:var(--paper);stroke-width:1;vector-effect:non-scaling-stroke;fill:#dddad2}
+#map .hit{cursor:pointer}
+#map .hit:focus{outline:none}
+#map .hit:focus-visible path{stroke:var(--ink);stroke-width:3}
+#map .l1 path{fill:#EAFB9E}#map .l2 path{fill:#D8FF36}#map .l3 path{fill:#B4DC00}
+#map .sel path{fill:var(--ink)}
+#map text{font-weight:800;text-anchor:middle;pointer-events:none;letter-spacing:-.03em}
+#map .sel text{fill:#fff}
+.leg{font-size:14px;color:var(--sub);margin-top:10px}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 10px}
+.lh select{min-height:44px;border:0;background:none;font-size:16px;text-align:right}
+.cards{list-style:none;padding:0;display:grid;gap:10px}
+.card{background:#fff;border-radius:12px;padding:18px 18px 8px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.card h3{font-size:19px;line-height:1.35;font-weight:800;letter-spacing:-.03em}
+.num{flex:none;background:var(--lime);font-weight:800;border-radius:6px;padding:2px 9px;font-size:17px}
+.tag{font-size:14px;color:var(--sub);margin-top:3px}
+.tag .open{color:var(--ink);font-weight:800;background:var(--lime);padding:1px 6px;border-radius:4px}
+.tag .soon::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:5px;vertical-align:1px}
+.pl{margin-top:12px;font-size:15px}
+.pl dt{font-size:14px;color:var(--sub)}
+.pl dd+dd{margin-top:6px}
+.pl b{font-weight:800}
+.pl span{display:block}
+.note{font-size:14px;color:var(--sub);margin-top:6px}
+.go{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;border-top:1px solid #E0DFDA}
+.go a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:15px;text-underline-offset:4px}
+.go .pri{background:var(--ink);color:#fff;text-decoration:none;padding:0 16px;border-radius:8px;margin:8px 0}
+.empty{background:#fff;border-radius:12px;padding:26px 18px}
+footer{border-top:2px solid var(--ink);padding:24px 0 calc(36px + env(safe-area-inset-bottom));font-size:15px}
+footer h2{font-size:18px;font-weight:800;margin-bottom:8px}
+footer ul{padding-left:18px;display:grid;gap:5px}
+footer .f{display:grid;gap:24px}
+footer a{font-weight:800;text-underline-offset:3px}
+footer img{height:16px;margin-top:28px}
+@media(max-width:350px){.fil select{padding-left:8px;font-size:15px}}
+@media(min-width:860px){
+ .bar .wrap{display:flex;justify-content:space-between;gap:16px;align-items:center}
+ .tabs{width:240px;margin:0}.fil{width:480px}
+ main.m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:start}
+ #map svg{max-height:64vh}main.m #mapbox{position:sticky;top:92px}main.m .lh{margin-top:0}
+ main:not(.m) .cards{grid-template-columns:1fr 1fr}
+ footer .f{grid-template-columns:1.3fr 1fr}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <img src="logo.png" alt="HYUCKSTAGE" width="92" height="18">
+ <h1>2027<br>무대기술인턴 지도</h1>
+ <p class="sum" id="sum"></p>
+ <p class="upd" id="upd"></p>
+</div></header>
+
+<div class="bar"><div class="wrap">
+ <div class="tabs" role="tablist" aria-label="보기 방식">
+  <button role="tab" id="t-map" aria-selected="true" aria-controls="main">지도</button>
+  <button role="tab" id="t-list" aria-selected="false" aria-controls="main">목록</button>
+ </div>
+ <div class="fil">
+  <select id="f-sido" aria-label="지역"></select>
+  <select id="f-type" aria-label="기관 유형"><option value="">공립·민간</option><option>공립</option><option>민간</option></select>
+  <select id="f-st" aria-label="채용상태"><option value="">채용상태</option><option>모집중</option><option>공고 전</option><option>공고 확인 전</option><option>마감</option></select>
+ </div>
+</div></div>
+
+<main id="main" class="wrap m" role="tabpanel" aria-labelledby="t-map">
+ <section id="mapbox" aria-label="지도">
+  <div class="maphead"><h2 id="mt"></h2><button class="txt" id="back" hidden>전국 보기</button></div>
+  <div id="map"></div>
+  <p class="leg" id="leg"></p>
+ </section>
+ <section aria-label="기관 목록">
+  <div class="lh"><h2 id="lt" aria-live="polite"></h2>
+   <select id="sort" aria-label="정렬"><option value="r">지역순</option><option value="n">인원 많은 순</option><option value="d">마감 임박순</option></select></div>
+  <ul class="cards" id="cards"></ul>
+  <div class="empty" id="empty" hidden><p>조건에 맞는 기관이 없어요.</p><button class="txt" id="reset">필터 지우기</button></div>
+ </section>
+</main>
+
+<footer><div class="wrap"><div class="f">
+ <section><h2>보기 전에 알아두세요</h2><ul>
+  <li>인원은 ARKO가 발표한 선정 인원이에요. 실제 채용 인원은 공고와 다를 수 있어요.</li>
+  <li>예상 근무지는 기관이 운영하거나 주로 쓰는 공연장 위치예요. 실제 근무지는 채용공고에서 확인하세요.</li>
+  <li>선정기관이 사업을 포기하면 명단이 바뀔 수 있어요.</li>
+  <li>채용공고는 확인되는 대로 이 페이지에 업데이트해요.</li>
+ </ul></section>
+ <section><h2>출처와 문의</h2><ul>
+  <li>명단: <a href="https://www.arko.or.kr/board/view/4013?bid=463&amp;page=1&amp;cid=1811665&amp;sf_icon_category=cw00000020" target="_blank" rel="noopener">한국문화예술위원회(ARKO) 결과발표</a></li>
+  <li>지도 경계: 통계청(KOSTAT). 섬은 생략하고 내륙만 그렸어요.</li>
+  <li>틀린 정보는 <a href="https://www.instagram.com/hyuckstage/" target="_blank" rel="noopener">인스타그램 DM</a>으로 알려주세요.</li>
+ </ul></section>
+ </div><img src="logo.png" alt="HYUCKSTAGE" width="82" height="16"></div></footer>
+
+<script src="data.js"></script>
+<script src="map.js?v=3"></script>
+<script>
+(function(){
+var O=DATA.orgs,$=function(i){return document.getElementById(i)},S={sido:'',sgg:'',type:'',st:'',view:'map',sort:'r'};
+var ORDER=['서울','경기','인천','강원','대전','세종','충북','충남','대구','경북','부산','울산','경남','전북','광주','전남','제주',''];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function sum(a){return a.reduce(function(x,o){return x+o.n},0)}
+// 마감일은 한국시간 기준. 시각이 없으면 그날 끝까지
+function dueT(o){return o.due?Date.parse(o.due.slice(0,10)+'T'+(o.due.slice(11)||'23:59')+':59+09:00'):Infinity}
+function dleft(o){var k=function(t){return Math.floor((t+324e5)/864e5)};return k(dueT(o))-k(Date.now())}
+O.forEach(function(o){if(o.status==='모집중'&&dueT(o)<Date.now())o.status='마감'});
+function pass(o,noRegion){return(!S.type||o.type===S.type)&&(!S.st||o.status===S.st)&&(noRegion||((!S.sido||(S.sido==='?'?!o.sido:o.sido===S.sido))&&(!S.sgg||o.sgg===S.sgg)))}
+function group(a,k){var g={};a.forEach(function(o){(g[o[k]]=g[o[k]]||[]).push(o)});return g}
+
+var d=DATA.updated.split('-'),open=O.filter(function(o){return o.status==='모집중'});
+$('sum').innerHTML='선정기관 <b>'+O.length+'곳</b>, 인턴 <b>'+sum(O)+'명</b>'+(open.length?', 지금 모집중 <b>'+open.length+'곳</b>':'');
+$('upd').textContent=d[0]+'년 '+(+d[1])+'월 '+(+d[2])+'일 기준';
+(function(){var g=group(O,'sido');$('f-sido').innerHTML='<option value="">전체 지역</option>'+ORDER.filter(function(s){return g[s]}).map(function(s){return'<option value="'+(s||'?')+'">'+(s||'위치 미확인')+' '+sum(g[s])+'명</option>'}).join('')})();
+
+function region(cls,label,key,p){return'<g class="'+cls+'" '+(key?'tabindex="0" role="button" data-k="'+esc(key)+'" aria-label="'+esc(label)+'"':'aria-hidden="true"')+'><path d="'+p.d+'"/>'}
+function drawMap(){
+ var drill=S.sido==='서울',M=drill?MAP.drill[S.sido]:null,src=drill?M.sgg:MAP.sido,view=drill?M.view:MAP.view;
+ var A=O.filter(function(o){return pass(o,true)&&(!drill||o.sido===S.sido)}),g=group(A,drill?'sgg':'sido');
+ var shapes='',labels='',off={'경기':[14,34],'서울':[-3,3],'부산':[7,1],'대구':[0,1],'경북':[5,-32],'경남':[-12,-4],'전남':[6,2]};
+ var doff={'서대문구':[-6,2],'종로구':[2,-2],'마포구':[-9,-2],'성북구':[3,-4],'서초구':[-6,10],'중구':[2,2],'성동구':[2,0],'용산구':[0,3]};
+ var W=view[0],fs=drill?W/25:15;
+ Object.keys(src).forEach(function(k){
+  var key=drill?Object.keys(g).filter(function(x){return x.replace(/ /g,'')===k})[0]:(g[k]?k:''),n=key?sum(g[key]):0,sel=!!key&&(drill?S.sgg:S.sido)===key;
+  var cls=n?'hit l'+(drill?(n>2?3:n>1?2:1):(n>9?3:n>3?2:1))+(sel?' sel':''):'';
+  shapes+=region(cls,key+' '+n+'명',key,src[k])+'</g>';
+  if(n){var c=src[k].c,o=(drill?doff:off)[k]||[0,0],nm=drill?key.replace(/^.+시 /,''):k;if(nm.length>2)nm=nm.replace(/구$/,'');var X=c[0]+o[0],Y=c[1]+o[1],w=fs*3.1;
+   labels+='<rect class="hit" data-k="'+esc(key)+'" x="'+(X-w/2)+'" y="'+(Y-fs*1.15)+'" width="'+w+'" height="'+fs*2.6+'" rx="'+fs*.4+'" fill="'+(sel?'#111':!drill&&(S.sido==='경북'&&k==='대구'||S.sido==='경기'&&k==='서울')?'#D8FF36':'transparent')+'"/><text x="'+X+'" y="'+Y+'" font-size="'+fs+'"'+(sel?' fill="#fff"':'')+'><tspan>'+esc(nm)+'</tspan><tspan x="'+X+'" dy="1.05em">'+n+'명</tspan></text>'}
+ });
+ $('map').innerHTML='<svg viewBox="0 0 '+W+' '+view[1]+'" role="group" aria-label="'+(drill?S.sido:'전국')+' 지도">'+shapes+labels+'</svg>';
+ $('mt').textContent=S.sido?(S.sido==='?'?'위치 미확인':S.sido+(S.sgg?' '+S.sgg:'')):'지역을 눌러보세요';
+ $('back').hidden=!drill;
+ var u=O.filter(function(o){return pass(o,true)&&!o.sido}).length;
+ $('leg').textContent=(drill?'구를 누르면 그 구의 기관만 보여요.':'선정 인원이 많을수록 색이 진해요.')+(!drill&&u?' 위치를 찾지 못한 '+u+'곳은 목록에만 있어요.':'');
+}
+function card(o){
+ var st=esc(o.status);
+ if(o.status==='모집중'){var x=dleft(o);st='<span class="open">모집중</span>'+(o.due?' <span class="'+(x<=3?'soon':'')+'">'+(x?'D-'+x:'오늘 마감')+'</span>':'')}
+ var loc=o.sido?o.sido+' '+o.sgg:'위치 미확인';
+ return'<li class="card"><div class="top"><h3>'+esc(o.name)+'</h3><span class="num" aria-label="선정 인원 '+o.n+'명">'+o.n+'명</span></div>'+
+ '<p class="tag">'+esc(loc)+', '+esc(o.type)+', '+st+'</p>'+
+ '<dl class="pl"><dt>예상 근무지</dt>'+(o.venues.length?o.venues.map(function(v){return'<dd><b>'+esc(v[0])+'</b><span>'+esc(v[1])+'</span></dd>'}).join(''):'<dd><b>미확인</b></dd>')+
+ (o.recruit?'<dt>모집 내용</dt><dd>'+esc(o.recruit)+'</dd>':'')+'</dl>'+(o.note?'<p class="note">'+esc(o.note)+'</p>':'')+
+ '<div class="go">'+(o.link?'<a class="pri" href="'+esc(o.link)+'" target="_blank" rel="noopener">채용공고 보기</a>':'')+
+ (o.home?'<a href="'+esc(o.home)+'" target="_blank" rel="noopener">홈페이지</a>':'')+
+ (o.venues.length?'<a href="https://map.naver.com/p/search/'+encodeURIComponent(o.venues[0][1])+'" target="_blank" rel="noopener">네이버 지도</a>':'')+'</div></li>'}
+function render(){
+ var a=O.filter(function(o){return pass(o)}),r=function(o){return ORDER.indexOf(o.sido)};
+ a.sort(function(x,y){return(S.sort==='n'?y.n-x.n:S.sort==='d'?((x.status==='모집중'?dueT(x):Infinity)-(y.status==='모집중'?dueT(y):Infinity)||0):0)||r(x)-r(y)||x.sgg.localeCompare(y.sgg)||y.n-x.n});
+ $('lt').innerHTML='기관 '+a.length+'곳, '+sum(a)+'명';
+ $('cards').innerHTML=a.map(card).join('');$('empty').hidden=!!a.length;
+ var m=S.view==='map';$('mapbox').hidden=!m;$('main').classList.toggle('m',m);
+ $('main').setAttribute('aria-labelledby',m?'t-map':'t-list');
+ $('t-map').setAttribute('aria-selected',m);$('t-list').setAttribute('aria-selected',!m);
+ [['f-sido','sido'],['f-type','type'],['f-st','st']].forEach(function(p){$(p[0]).value=S[p[1]];$(p[0]).classList.toggle('on',!!S[p[1]])});
+ if(m)drawMap();
+}
+// 서울만 구 지도로 들어가고, 다른 지역은 전국 지도에서 바로 고른다. 다시 누르면 해제
+function pick(k){if(S.sido==='서울')S.sgg=S.sgg===k?'':k;else S.sido=S.sido===k?'':k;render();var e=$('map').querySelector('[data-k="'+k+'"]');if(e&&document.activeElement===document.body)e.focus({preventScroll:true})}
+$('map').addEventListener('click',function(e){var g=e.target.closest('.hit');if(g)pick(g.dataset.k)});
+$('map').addEventListener('keydown',function(e){var g=e.target.closest('.hit');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.k)}});
+$('f-sido').onchange=function(){S.sido=this.value;S.sgg='';render()};
+$('f-type').onchange=function(){S.type=this.value;render()};
+$('f-st').onchange=function(){S.st=this.value;render()};
+$('sort').onchange=function(){S.sort=this.value;render()};
+$('t-map').onclick=function(){S.view='map';render()};$('t-list').onclick=function(){S.view='list';render()};
+$('back').onclick=function(){S.sido=S.sgg='';render()};
+$('reset').onclick=function(){S.sido=S.sgg=S.type=S.st='';render()};
+render();
+})();
+</script>
+</body>
+</html>
