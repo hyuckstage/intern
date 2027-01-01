@@ -10,6 +10,9 @@
 <meta property="og:type" content="website">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#D8FF36">
+<!-- 아이폰 브라우저가 주소·날짜를 자동 링크로 바꿔 줄이 깨지고 점선이 생기는 것을 막는다 -->
+<meta name="format-detection" content="telephone=no,address=no,date=no,email=no,unit=no">
+<meta name="chrome" content="nointentdetection">
 <style>
 @font-face{font-family:Pretendard;font-weight:500;font-display:swap;src:url(fonts/Pretendard-Medium.woff2) format("woff2")}
 @font-face{font-family:Pretendard;font-weight:800;font-display:swap;src:url(fonts/Pretendard-ExtraBold.woff2) format("woff2")}
@@ -49,6 +52,7 @@ main{padding-top:16px;padding-bottom:36px}
 #map .sel path{fill:var(--ink)}
 #map text{font-weight:800;text-anchor:middle;pointer-events:none;letter-spacing:-.03em}
 #map .sel text{fill:#fff}
+#map text{paint-order:stroke;stroke-linejoin:round}
 .leg{font-size:14px;color:var(--sub);margin-top:10px}
 .lh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 10px}
 /* 목록은 상자 안에서만 스크롤. 끝까지 내리면 이어서 페이지가 움직인다 */
@@ -65,7 +69,7 @@ main{padding-top:16px;padding-bottom:36px}
 .pl dt{font-size:14px;color:var(--sub)}
 .pl dd+dd{margin-top:6px}
 .pl b{font-weight:800}
-.pl span{display:block}
+.pl b,.pl span,.pl .v{display:block}.pl .v{text-decoration:none}
 .note{font-size:14px;color:var(--sub);margin-top:6px}
 .go{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;border-top:1px solid #E0DFDA}
 .go a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:15px;text-underline-offset:4px}
@@ -168,7 +172,7 @@ function drawMap(){
   var cls=n?'hit l'+(drill?(n>2?3:n>1?2:1):(n>9?3:n>3?2:1))+(sel?' sel':''):'';
   shapes+=region(cls,key+' '+n+'명',key,src[k])+'</g>';
   if(n){var c=src[k].c,o=(drill?doff:off)[k]||[0,0],nm=drill?key.replace(/^.+시 /,''):k;if(nm.length>2)nm=nm.replace(/구$/,'');var X=c[0]+o[0],Y=c[1]+o[1],w=fs*3.1;
-   labels+='<rect class="hit" data-k="'+esc(key)+'" x="'+(X-w/2)+'" y="'+(Y-fs*1.15)+'" width="'+w+'" height="'+fs*2.6+'" rx="'+fs*.4+'" fill="'+(sel?'#111':!drill&&(S.sido==='경북'&&k==='대구'||S.sido==='경기'&&k==='서울')?'#D8FF36':'transparent')+'"/><text x="'+X+'" y="'+Y+'" font-size="'+fs+'"'+(sel?' fill="#fff"':'')+'><tspan>'+esc(nm)+'</tspan><tspan x="'+X+'" dy="1.05em">'+n+'명</tspan></text>'}
+   var lab='<rect class="hit" data-k="'+esc(key)+'" x="'+(X-w/2)+'" y="'+(Y-fs*1.15)+'" width="'+w+'" height="'+fs*2.6+'" rx="'+fs*.4+'" fill="'+(sel&&!drill?'#111':!drill&&(S.sido==='경북'&&k==='대구'||S.sido==='경기'&&k==='서울')?'#D8FF36':'transparent')+'"/><text x="'+X+'" y="'+Y+'" font-size="'+fs+'"'+(sel?' fill="#fff"'+(drill?' stroke="#111" stroke-width="'+fs*.3+'"':''):(drill?S.sgg:S.sido)?' stroke="'+(/l3/.test(cls)?'#B4DC00':/l2/.test(cls)?'#D8FF36':'#EAFB9E')+'" stroke-width="'+fs*.3+'"':'')+'><tspan>'+esc(nm)+'</tspan><tspan x="'+X+'" dy="1.05em">'+n+'명</tspan></text>';labels=sel?lab+labels:labels+lab}
  });
  $('map').innerHTML='<svg viewBox="0 0 '+W+' '+view[1]+'" role="group" aria-label="'+(drill?S.sido:'전국')+' 지도">'+shapes+labels+'</svg>';
  $('mt').textContent=S.sido?(S.sido==='?'?'위치 미확인':S.sido+(S.sgg?' '+S.sgg:'')):'지역을 눌러보세요';
@@ -182,7 +186,7 @@ function card(o){
  var loc=o.sido?o.sido+' '+o.sgg:'위치 미확인';
  return'<li class="card"><div class="top"><h3>'+esc(o.name)+'</h3><span class="num" aria-label="선정 인원 '+o.n+'명">'+o.n+'명</span></div>'+
  '<p class="tag">'+esc(loc)+', '+esc(o.type)+', '+st+'</p>'+
- '<dl class="pl"><dt>예상 근무지</dt>'+(o.venues.length?o.venues.map(function(v){return'<dd><b>'+esc(v[0])+'</b><span>'+esc(v[1])+'</span></dd>'}).join(''):'<dd><b>미확인</b></dd>')+
+ '<dl class="pl"><dt>예상 근무지</dt>'+(o.venues.length?o.venues.map(function(v){return'<dd><a class="v" href="https://map.naver.com/p/search/'+encodeURIComponent(v[1])+'" target="_blank" rel="noopener"><b>'+esc(v[0])+'</b><span>'+esc(v[1])+'</span></a></dd>'}).join(''):'<dd><b>미확인</b></dd>')+
  (o.recruit?'<dt>모집 내용</dt><dd>'+esc(o.recruit)+'</dd>':'')+'</dl>'+(o.note?'<p class="note">'+esc(o.note)+'</p>':'')+
  '<div class="go">'+(o.link?'<a class="pri" href="'+esc(o.link)+'" target="_blank" rel="noopener">채용공고 보기</a>':'')+
  (o.home?'<a href="'+esc(o.home)+'" target="_blank" rel="noopener">홈페이지</a>':'')+
